@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust Taskbar for Windows 11: what's built, why, and what's next</title>
+<meta name="description" content="An open-source taskbar and Start menu for Windows 10 and 11, written in Rust and built on WinRust. Everything that has been built, why, how it was measured, what it touches, and the roadmap.">
+<link rel="canonical" href="https://exepert-ai.github.io/exepert-rust-manager/">
+<meta name="theme-color" content="#0c0c0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rust Taskbar for Windows 11">
+<meta property="og:title" content="Rust Taskbar for Windows 11: what's built, why, and what's next">
+<meta property="og:description" content="An open-source taskbar and Start menu for Windows 10 and 11, written in Rust. Every change, every measurement, what it touches on your PC, and the roadmap.">
+<meta property="og:url" content="https://exepert-ai.github.io/exepert-rust-manager/">
+<meta property="og:image" content="https://exepert-ai.github.io/exepert-rust-manager/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rust Taskbar for Windows 11: a taskbar and Start menu in Rust, with Start's pinned groups in coloured cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Rust Taskbar for Windows 11, back to the top">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      <span>Rust Taskbar</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#built">What's built</a>
+      <a href="#search">Search</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#trust">Trust</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#credits">Credits</a>
+    </nav>
+    <a class="gh" href="https://github.com/exepert-ai/rust-taskbar-win11">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      Source
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ hero ============ -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Open source · Windows 10 and 11 · Rust</span>
+      <h1>Rust Taskbar <span class="tint">for Windows 11</span></h1>
+      <p class="lead">A taskbar and Start menu written in Rust, built on <a href="https://github.com/Lemxy/WinRust">WinRust</a>. <strong>This page lists everything that has been built, why, how it was measured, and what it touches on your PC</strong>, so you can judge it before you run it.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/exepert-ai/rust-taskbar-win11">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View the source
+        </a>
+        <a class="btn" href="#build">Build it yourself</a>
+        <a class="btn" href="#roadmap">See the roadmap</a>
+      </div>
+      <div class="badges">
+        <a href="https://github.com/exepert-ai/rust-taskbar-win11/actions/workflows/build.yml"><img src="https://github.com/exepert-ai/rust-taskbar-win11/actions/workflows/build.yml/badge.svg?branch=main" alt="Build and tests on GitHub Actions" width="98" height="20"></a>
+        <img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555" alt="Licence: MIT or Apache-2.0" width="148" height="20">
+        <img src="https://img.shields.io/badge/based%20on-WinRust-0078D4" alt="Based on WinRust" width="108" height="20">
+      </div>
+    </div>
+    <figure class="shot">
+      <img src="assets/shots/start.webp" width="1240" height="1040" alt="Start with pinned groups in coloured cards, their headings above them, tiles in four sizes, and a column at the left with Recently installed apps on top of an A to Z list">
+      <figcaption>Start with pinned groups in coloured cards. Every picture here is drawn from a demo setup, never a real PC's apps.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b>43</b><span>focused commits, 17–20 Dec 2026, each signed off</span></div>
+      <div class="fact"><b>3.3 ms</b><span>to draw a full Start frame (was 10.2 ms)</span></div>
+      <div class="fact"><b>30–90 ms</b><span>to search 16 million files by name</span></div>
+      <div class="fact"><b>0</b><span>telemetry, analytics or crash reporting</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ why ============ -->
+<section id="why" class="alt" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Why it exists</span>
+      <h2 id="why-h">A leak in Explorer, and a decision to build in the open</h2>
+    </div>
+    <div class="story">
+      <div>
+        <p>It started with a Windows PC whose Explorer kept growing in memory. The cause was a <strong>closed-source Start menu add-on that hooks into every process</strong>. With it removed, a fresh Explorer opened ten windows without growing at all.</p>
+        <p>Instead of installing another closed binary, we built the taskbar and Start we wanted on <a href="https://github.com/Lemxy/WinRust">WinRust</a>, an open-source Windows shell written in Rust by Lemxy and its contributors. <strong>Rust Taskbar for Windows 11</strong> is that work: WinRust underneath, with the taskbar, Start and search changes on this page on top.</p>
+        <p>The rule for every change: it is public, it says why it was made, and when it claims to be faster, the number comes with the command that measured it.</p>
+      </div>
+      <ol class="timeline" aria-label="How it went">
+        <li><time datetime="2026-12-17">17 Dec 2026</time><span>Explorer leak traced and fixed. WinRust installed; pinned groups (WinRust #669) and our first five changes. Repository published.</span></li>
+        <li><time datetime="2026-12-17">17 Dec, evening</time><span>Start in sections, tile sizes, folding, colours, RGB lighting, fonts and icon sizes; frames three times faster.</span></li>
+        <li><time datetime="2026-12-18">18 Dec 2026</time><span>A freeze fixed, Start's own right-click menu, instant hover, redraws of only what changed. README with screenshots.</span></li>
+        <li><time datetime="2026-12-20">20 Dec 2026</time><span>Start finds files, folders and text inside documents. The disk map reads the whole drive. CI green again. This site.</span></li>
+      </ol>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Open</h3>
+        <p>MIT or Apache-2.0, like WinRust. Every line is on GitHub, every commit says what changed and why, and you can build it yourself in one command.</p>
+      </div>
+      <div class="pillar">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg></div>
+        <h3>Measured</h3>
+        <p>Speed claims come from benches that live in the repository (<code>topbar --bench start</code>, <code>rs --bench</code>), with before-and-after numbers in the commits.</p>
+      </div>
+      <div class="pillar">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Honest</h3>
+        <p>What it can't do yet is listed next to what it can: unsigned binaries, the memory the file index uses, the parts screen readers can't reach. See <a href="#limits">known limits</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ built ============ -->
+<section id="built" aria-labelledby="built-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">What's been built</span>
+      <h2 id="built-h">Every change, what it does and why</h2>
+      <p>Grouped by area. The tags are commits: open one to read its full description and the code.</p>
+    </div>
+
+    <div class="groups">
+
+      <div>
+        <div class="group-title"><h3>Start: groups and layout</h3><p>For people who keep many apps in named groups, as in Start11; Windows 11's own Start can't.</p></div>
+        <div class="cards">
+          <article class="card media">
+            <img src="assets/shots/heads-above.webp" width="744" height="252" loading="lazy" alt="Three group cards with their headings above them">
+            <div class="body">
+              <h4>Pinned groups as sections</h4>
+              <p>Groups are cards laid out in masonry columns, so no space is left empty. Drag apps between groups, drop anywhere on a card, drag whole groups to reorder.</p>
+              <p class="why"><b>Built on</b> WinRust #669 by theguy000, now merged upstream.</p>
+              <div class="refs"><a href="https://github.com/Lemxy/WinRust/pull/669">#669</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/68fa45b">68fa45b</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/c80f3d2">c80f3d2</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <h4>Tile sizes, folding and headings</h4>
+            <p>Small, Medium, Wide and Large tiles. Click a heading to fold its group. Headings sit inside the card or above it, with spacing and heading styles of your choice.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/2df9bb5">2df9bb5</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/9fed3c4">9fed3c4</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/2333d05">2333d05</a></div>
+          </article>
+          <article class="card">
+            <h4>Groups glide and rise</h4>
+            <p>Sections glide to their new places when something changes and rise in when Start opens, and both follow Windows' own animation setting.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/454348d">454348d</a></div>
+          </article>
+          <article class="card media">
+            <img src="assets/shots/start-menu.webp" width="705" height="450" loading="lazy" alt="Start's right-click menu on an app, with Move to group open and each group shown with its colour">
+            <div class="body">
+              <h4>Start's own right-click menu</h4>
+              <p>Drawn in Start's colours and fonts, with icons and submenus: Move to group, Pin to group, Resize, Rename, and colours for a group. Shift+F10 opens it from the keyboard.</p>
+              <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/ca29f69">ca29f69</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <h4>Recently installed, in a column</h4>
+            <p>The app list can be a column beside the pins: what you installed in the last 14 days first, then every app from A to Z.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/1fe2fbc">1fe2fbc</a></div>
+          </article>
+          <article class="card">
+            <h4>Size Start with the mouse</h4>
+            <p>Drag Start's edges or corner, or use Ctrl+arrow keys. With Auto columns, more columns appear as Start gets wider. Layout options, an A–Z page and renamed tiles came first.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/605138c">605138c</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/742859b">742859b</a></div>
+          </article>
+        </div>
+      </div>
+
+      <div>
+        <div class="group-title"><h3>Start: make it yours</h3><p>Personal looks that don't cost speed.</p></div>
+        <div class="cards">
+          <article class="card">
+            <h4>Colours for every group</h4>
+            <p>Each group's own colour, a palette's colours, or one for all, with the bar's own colour picker.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/694d0fe">694d0fe</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/9397a34">9397a34</a></div>
+          </article>
+          <article class="card">
+            <h4>RGB lighting</h4>
+            <p>Light that runs around the group cards. It redraws only the lights, never the whole menu.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/d0d0a4b">d0d0a4b</a></div>
+          </article>
+          <article class="card">
+            <h4>Fonts and icon sizes</h4>
+            <p>Any installed font for headings, app names and text. Pinned icons from 24 to 64 px, loaded at that size so they stay sharp.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/2bec929">2bec929</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/85abdd4">85abdd4</a></div>
+          </article>
+        </div>
+        <div class="gallery">
+          <figure><img src="assets/shots/colors-synthwave.webp" width="561" height="492" loading="lazy" alt="Group cards in a synthwave palette of pinks and purples"><figcaption>A palette for the cards</figcaption></figure>
+          <figure><img src="assets/shots/rgb-lighting.webp" width="744" height="462" loading="lazy" alt="Group cards with coloured light running along their edges"><figcaption>RGB lighting on the cards</figcaption></figure>
+          <figure><img src="assets/shots/fonts-serif.webp" width="744" height="252" loading="lazy" alt="Group headings and app names in a serif font"><figcaption>Your own fonts</figcaption></figure>
+        </div>
+      </div>
+
+      <div>
+        <div class="group-title"><h3>Search</h3><p>Typing a file's name in Start used to give "No apps found". <a href="#search">How it works now</a>.</p></div>
+        <div class="cards">
+          <article class="card">
+            <h4>Files, folders and text in Start</h4>
+            <p>Best match, then Apps, Files, Folders and Inside files, each with "Show more". Enter opens, Ctrl+Enter shows the file in its folder, Tab jumps to the next section, and right-click offers Copy path and Properties.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/1c08ff9">1c08ff9</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/f2d442c">f2d442c</a></div>
+          </article>
+          <article class="card">
+            <h4>An index read from the drive itself</h4>
+            <p>A service per drive reads NTFS's file table directly, with sizes and dates, and follows its change journal. The first scan of C:'s 16 M files takes 23 s instead of 255 s; after that it loads in 0.9 s.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/54b6542">54b6542</a></div>
+          </article>
+          <article class="card">
+            <h4>One precise search language</h4>
+            <p>Every word must match. Whole names, then name starts, word starts and initials. Filters for type, folder, size and date. Start, the Alt+Space card and the command line share it.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/bd416db">bd416db</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/bd61912">bd61912</a></div>
+          </article>
+          <article class="card">
+            <h4>Text inside documents</h4>
+            <p>PDF, Office and text files by the words inside them, from Windows Search's own index, when it is on.</p>
+            <p class="why"><b>Adapted from</b> rustyfiles (MIT), with credit.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/ae48c44">ae48c44</a></div>
+          </article>
+        </div>
+      </div>
+
+      <div>
+        <div class="group-title"><h3>The bar, monitors and settings</h3><p>Small fixes that add up every day.</p></div>
+        <div class="cards">
+          <article class="card">
+            <h4>Sleep and Hibernate</h4>
+            <p>Next to Restart and Shut down in the bar's power menu, and Hibernate in Start's footer.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/b69159d">b69159d</a></div>
+          </article>
+          <article class="card">
+            <h4>Portrait and side monitors</h4>
+            <p>Narrow screens get readable bars, with what doesn't fit behind a › menu. Side monitors' work areas are put back when they drift, so windows don't slide under the bar.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/2d27e3d">2d27e3d</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/a3e15d4">a3e15d4</a></div>
+          </article>
+          <article class="card">
+            <h4>Win+I and Bar settings</h4>
+            <p>Win+I can open Windows' own Settings. Bar settings can be searched (it knows other words for things and forgives typos), resized and opened full screen. The Mod store banner is off unless you turn it on.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/1e7472a">1e7472a</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/fe47717">fe47717</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/7066040">7066040</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/625073b">625073b</a></div>
+          </article>
+        </div>
+      </div>
+
+      <div>
+        <div class="group-title"><h3>Speed and reliability</h3><p>Found by measuring, fixed at the cause, and kept fixed by tests.</p></div>
+        <div class="cards">
+          <article class="card">
+            <h4>Three times faster frames</h4>
+            <p>Start draws on the display's own frame clock (60 to 240 Hz), blends straight into its pixels and caches icons and labels: 10.2 → 3.3 ms a frame.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/b9bda24">b9bda24</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/d3ea231">d3ea231</a></div>
+          </article>
+          <article class="card">
+            <h4>Redraw only what changed</h4>
+            <p>Hover, fades and the menu repaint just their own rectangles, pixel for pixel the same as a full frame: moving across 24 tiles cost the UI thread 94 ms instead of 594.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/bc4192d">bc4192d</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/f799a99">f799a99</a></div>
+          </article>
+          <article class="card">
+            <h4>A freeze and a dead menu, fixed</h4>
+            <p>Dragging a tile froze the bar: a lock was taken twice. The menu ignored clicks: two features shared hover keys, and a test now keeps them apart.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/4377602">4377602</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/7c1eed2">7c1eed2</a></div>
+          </article>
+          <article class="card">
+            <h4>The disk map sees the whole drive</h4>
+            <p>On a fragmented drive the disk map read 14.1 of 26.6 million file records. It now follows the table's attribute list and reads them all. Sparse files count what they really use: the change journal showed as 139 GB while holding 40 MB.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/d12097f">d12097f</a></div>
+          </article>
+          <article class="card">
+            <h4>CI green again</h4>
+            <p>One upstream test had failed on every push since 17 Dec: small dots drew through the new fast path with a softer edge. Dots go through GDI+ again, and all tests pass in every style.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/91aec22">91aec22</a></div>
+          </article>
+          <article class="card">
+            <h4>Pictures and test data without anyone's files</h4>
+            <p>The screenshots are drawn off screen from a demo setup, and the search tests use made-up file names.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/f313211">f313211</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/beac1ea">beac1ea</a></div>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ search ============ -->
+<section id="search" class="alt" aria-labelledby="search-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Search, in depth</span>
+      <h2 id="search-h">Precise results from the drive itself</h2>
+      <p>Windows' own search can sit at "Working on it…" for a name you know. Start now answers from an index it keeps current, and ranks what you meant first.</p>
+    </div>
+    <div class="split">
+      <div>
+        <ol class="steps">
+          <li><b>1 · Names, sizes and dates from the file table</b><span>One service per NTFS drive (<code>rs.exe --serve</code>) reads the MFT directly, keeps each distinct name once, and follows the USN change journal, so new, renamed, grown and deleted files show within a second.</span></li>
+          <li><b>2 · Text from Windows Search, when it is on</b><span>Words inside PDF, Office and text files come from Windows' own index, asked as you, so it only returns your files.</span></li>
+          <li><b>3 · Ranked by what you meant</b><span>Every word must match. Whole names first, then name starts, word starts and initials ("vsc" finds Visual Studio Code). One- and two-letter words only count at a word start. Words side by side in your order rank first. Your folders come before AppData and <code>node_modules</code>, and files you open from search come first next time.</span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="mock" role="img" aria-label="Illustration of Start's search for tax 2025: a best match, a Files section with three files, a Folders section and an Inside files section">
+          <div class="field" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>tax 2025<span class="caret"></span></div>
+          <div aria-hidden="true">
+            <div class="sec">Best match</div>
+            <div class="row best"><span class="ico pdf" data-t="PDF"></span><span class="name"><mark>Tax</mark> <mark>2025</mark>.pdf<span class="meta">Documents › Finance · 412 KB · 3 Mar</span></span><span class="tail">Enter ↵</span></div>
+            <div class="sec">Files</div>
+            <div class="row"><span class="ico txt" data-t="TXT"></span><span class="name"><mark>Tax</mark> <mark>2025</mark> notes.txt<span class="meta">Desktop · 2.1 KB · Yesterday</span></span><span class="tail"></span></div>
+            <div class="row"><span class="ico jpg" data-t="JPG"></span><span class="name">Road <mark>tax</mark> <mark>2025</mark>.jpg<span class="meta">Pictures › Car · 1.3 MB · 9 Jan</span></span><span class="tail"></span></div>
+            <div class="row"><span class="ico xls" data-t="XLS"></span><span class="name"><mark>2025</mark> <mark>tax</mark> receipts.xlsx<span class="meta">Downloads · 38.2 KB · 14 Apr</span></span><span class="tail"></span></div>
+            <div class="more">Show 12 more ›</div>
+            <div class="sec">Folders</div>
+            <div class="row"><span class="ico dir"></span><span class="name"><mark>Tax</mark> <mark>2025</mark><span class="meta">Documents · 2 Mar</span></span><span class="tail">Folder</span></div>
+            <div class="sec">Inside files</div>
+            <div class="row"><span class="ico doc" data-t="DOC"></span><span class="name">Budget plan.docx<span class="meta">Documents · 64.0 KB · 11 Dec</span></span><span class="tail">in the text</span></div>
+          </div>
+        </div>
+        <p class="mock-cap">An illustration with made-up files, drawn in this page's HTML.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:44px 0 14px">What you can type</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>The same language works in Start, the Alt+Space card and <code>rs &lt;words&gt;</code>.</caption>
+        <thead><tr><th scope="col">Type</th><th scope="col">Finds</th></tr></thead>
+        <tbody>
+          <tr><td><code>tax 2025</code></td><td>every word, best matches first</td></tr>
+          <tr><td><code>"exact words"</code> · <code>-word</code> · <code>a|b</code> · <code>*.pdf</code></td><td>a phrase · without a word · either · a whole-name pattern</td></tr>
+          <tr><td><code>ext:pdf;docx</code> · <code>kind:doc</code></td><td>by extension, or by kind: doc, pic, video, audio, archive, code, app, font, 3d</td></tr>
+          <tr><td><code>file:</code> · <code>folder:</code></td><td>only files, only folders</td></tr>
+          <tr><td><code>in:downloads</code> · <code>C:\Projects\</code></td><td>under a folder (documents, desktop, pictures, videos, music, home), or under a path</td></tr>
+          <tr><td><code>projects\readme</code></td><td>a name under a folder whose name matches</td></tr>
+          <tr><td><code>size:&gt;100mb</code> · <code>size:10mb..1gb</code> · <code>size:huge</code></td><td>by size</td></tr>
+          <tr><td><code>dm:today</code> · <code>dm:week</code> · <code>dm:7d</code> · <code>dm:2026-11</code></td><td>by modified date</td></tr>
+          <tr><td><code>sort:new</code> · <code>sort:big</code> · <code>sort:name</code></td><td>in that order</td></tr>
+          <tr><td><code>content:"two words"</code></td><td>inside documents (Windows Search)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ numbers ============ -->
+<section id="numbers" aria-labelledby="numbers-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Numbers</span>
+      <h2 id="numbers-h">Measured before and after</h2>
+      <p>Each figure comes from a command in the repository, run on the maintainer's PC: Windows 11, an NVMe C: drive with 16 million files, four monitors. Your numbers will differ, and you can run the same commands.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">What</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">How it was measured</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A full Start frame</th><td class="num">10.2 ms</td><td class="num"><span class="up">3.3 ms</span></td><td class="how"><code>topbar --bench start</code>, mean of the frames (95th percentile 13.0 → 4.1 ms)</td></tr>
+          <tr><th scope="row">Mouse across 24 tiles, UI thread</th><td class="num">594 ms</td><td class="num"><span class="up">94 ms</span></td><td class="how">posted mouse moves in a preview Start; partial frames checked pixel for pixel against whole ones</td></tr>
+          <tr><th scope="row">First scan of C: (16 M files)</th><td class="num">255 s</td><td class="num"><span class="up">23 s</span></td><td class="how"><code>rs --bench -d C</code></td></tr>
+          <tr><th scope="row">Loading the saved index</th><td class="num">36–57 s</td><td class="num"><span class="up">0.9 s</span></td><td class="how">the service's log at start</td></tr>
+          <tr><th scope="row">A two-word name search</th><td class="num">125 ms</td><td class="num"><span class="up">30–40 ms</span></td><td class="how"><code>rs --bench</code>; <code>size:&gt;1gb</code> 57–69 ms, <code>dm:today</code> 76–89 ms</td></tr>
+          <tr><th scope="row">Files the disk map sees on C:</th><td class="num">12.2 M</td><td class="num"><span class="up">16.2 M</span></td><td class="how"><code>rs-du C:</code>; 1.4 → 1.6 TB counted, against 1.58 TB Windows reports in use</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Costs, too: the file index uses about 610 MB of memory for C:'s 16 M files (the old one used about as much, without sizes and dates). A disk map of the whole drive now takes 61 s and 2.7 GB at its peak, because it reads twice as many records as before.</p>
+  </div>
+</section>
+
+<!-- ============ trust ============ -->
+<section id="trust" class="alt" aria-labelledby="trust-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Why you can trust it</span>
+      <h2 id="trust-h">What it touches, what it needs, and how to check</h2>
+      <p>A shell replacement runs at sign-in and sees your files, so here is exactly what it does with them.</p>
+    </div>
+    <div class="trust">
+      <div class="panel">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>What touches the network</h3>
+        <p>Audited 20 Dec 2026 by searching the whole source for every HTTP client and socket. Three things can reach the internet:</p>
+        <ul>
+          <li><strong>WinRust's updater</strong>, if its <code>WinRust-update</code> task exists: it downloads from <code>github.com/Lemxy/WinRust/releases</code> and checks an ed25519-signed manifest and each file's SHA-256 (<a href="https://github.com/exepert-ai/rust-taskbar-win11/blob/main/src/update/mod.rs">src/update</a>). Note: it installs WinRust's builds, not this one.</li>
+          <li><strong>The Mod store, only when you open it</strong>: its catalogue and a signed list of checked mods, from <code>raw.githubusercontent.com/Lemxy/WinRust</code>, over HTTPS with Windows' own <code>curl.exe</code> (<a href="https://github.com/exepert-ai/rust-taskbar-win11/blob/main/common/src/mods.rs">mods.rs</a>).</li>
+          <li><strong>Mods you install</strong>, only to the HTTPS hosts their header declares (<code>// permissions: net:host</code>).</li>
+        </ul>
+        <p>Nothing else: no telemetry, analytics or crash reports. Task Manager's network self-test sends traffic to itself on <code>127.0.0.1</code> only. Repeat the audit:</p>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>git grep -nE "curl|WinHttp|TcpStream|UdpSocket|reqwest|ureq|URLDownloadToFile|InternetOpen"</code></pre></div>
+      </div>
+      <div class="panel">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>What runs with high rights, and why</h3>
+        <ul>
+          <li><strong>The file index</strong> runs as SYSTEM, one task per drive: reading the file table and change journal needs a raw volume handle. Its pipe admits only SYSTEM, Administrators and your own account (<a href="https://github.com/exepert-ai/rust-taskbar-win11/blob/main/plugins/rust-search/src/main.rs">pipe_security</a>).</li>
+          <li><strong>The bar</strong> starts elevated from a scheduled task, so it can close elevated windows and click elevated apps' tray icons. It starts everything you launch through Explorer, unelevated.</li>
+          <li><strong>The disk map</strong> (<code>wiztree</code>, <code>rs-du</code>) asks for administrator rights to read the volume.</li>
+          <li><strong>The search card and Start's text search</strong> run as you, so Windows Search only returns your own files.</li>
+        </ul>
+      </div>
+      <div class="panel" id="build">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Build it yourself</h3>
+        <p>Windows 10 or 11 x64, and Rust stable (1.88 or later) with the MSVC toolchain:</p>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/exepert-ai/rust-taskbar-win11
+cd rust-taskbar-win11
+powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1</code></pre></div>
+        <p>Then run <code>target\release\plugin-launcher.exe</code> as administrator: it is WinRust's installer with this repository's programs inside. <a href="https://github.com/exepert-ai/rust-taskbar-win11#build-and-install">Full steps in the README</a>.</p>
+      </div>
+      <div class="panel">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Tested, reviewed, given back</h3>
+        <ul>
+          <li><strong>384 unit tests</strong> in the parts this project changed (the bar, the shared library, the search service, the disk tools), run on every push by <a href="https://github.com/exepert-ai/rust-taskbar-win11/actions/workflows/build.yml">GitHub Actions</a> on Windows.</li>
+          <li><strong>Small, signed-off commits</strong>, each with what changed, why, and how it was checked.</li>
+          <li><strong>Sent back to WinRust</strong> as focused pull requests:</li>
+        </ul>
+        <ul class="prs">
+          <li><span class="state merged">Merged</span><a href="https://github.com/Lemxy/WinRust/pull/669">#669 Pinned groups (theguy000), the base for Start's sections</a></li>
+          <li><span class="state open">Open</span><a href="https://github.com/Lemxy/WinRust/pull/744">#744 Sleep and Hibernate buttons</a></li>
+          <li><span class="state open">Open</span><a href="https://github.com/Lemxy/WinRust/pull/745">#745 Readable bars on other monitors</a></li>
+          <li><span class="state open">Open</span><a href="https://github.com/Lemxy/WinRust/pull/746">#746 Win+I opens Windows' Settings</a></li>
+          <li><span class="state draft">Draft</span><a href="https://github.com/Lemxy/WinRust/pull/747">#747 Start layout options and sections</a></li>
+          <li><span class="state closed">Closed</span><a href="https://github.com/Lemxy/WinRust/pull/743">#743 Side monitors' work areas</a></li>
+        </ul>
+      </div>
+      <div class="panel wide" id="limits">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Known limits, in plain words</h3>
+        <div class="limits">
+          <div class="limit"><b>Not code-signed yet</b><span>SmartScreen will warn you. Signing is on the roadmap.</span></div>
+          <div class="limit"><b>No downloads yet</b><span>You build it from source for now. Releases built by CI, with checksums, are next.</span></div>
+          <div class="limit"><b>The update task replaces this build</b><span>WinRust's installer adds a task that installs WinRust's own releases. Disable <code>WinRust-update</code> to keep this one.</span></div>
+          <div class="limit"><b>Windows Search is turned off</b><span>WinRust's file-search install disables it, but text inside files needs it. Turn the WSearch service back on to use <code>content:</code>.</span></div>
+          <div class="limit"><b>Memory for big drives</b><span>The file index holds about 610 MB for 16 M files; the disk map 2.7 GB at its peak.</span></div>
+          <div class="limit"><b>Screen readers</b><span>Start is drawn by hand, so screen readers can't read it yet.</span></div>
+          <div class="limit"><b>One PC's numbers</b><span>The figures above were measured on one machine. Run the benches on yours.</span></div>
+          <div class="limit"><b>A copy, not WinRust</b><span>This is EXEPERT AI's copy of WinRust. Report its problems here, not to Lemxy.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ roadmap ============ -->
+<section id="roadmap" aria-labelledby="roadmap-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Roadmap</span>
+      <h2 id="roadmap-h">Where it goes next</h2>
+      <p>Ordered by what makes it safer and easier to use first. Dates are left out on purpose: an item moves when it is done and measured.</p>
+    </div>
+    <div class="lanes">
+      <section class="lane done" aria-labelledby="l-done">
+        <header><h3 id="l-done">Done</h3><span class="count">Dec 2026</span></header>
+        <ul>
+          <li><b>Start in sections</b><span>Groups in cards, tile sizes, folding, drag and drop, its own menu.</span></li>
+          <li><b>Looks</b><span>Group colours, RGB lighting, fonts, icon sizes.</span></li>
+          <li><b>Speed</b><span>Frames 3× faster; redraw only what changed.</span></li>
+          <li><b>Search finds files</b><span>An index from the file table, filters, text inside documents.</span></li>
+          <li><b>Disk map reads the whole drive</b><span>Fragmented file tables and sparse files counted right.</span></li>
+          <li><b>CI green, this site</b><span>Every push built and tested; everything documented here.</span></li>
+        </ul>
+      </section>
+      <section class="lane now" aria-labelledby="l-now">
+        <header><h3 id="l-now">Now</h3><span class="count">in progress</span></header>
+        <ul>
+          <li><b>Releases you can download</b><span>Built by CI from a tag, with SHA-256 checksums, so nobody has to build to try it.</span></li>
+          <li><b>Updates that keep this build</b><span>An install without WinRust's update task, or updates from this repository's own signed releases.</span></li>
+          <li><b>Catch up with WinRust</b><span>Pinned groups (#669) are merged upstream: rebase on WinRust's main, bring in its newer fixes, update #747.</span></li>
+        </ul>
+      </section>
+      <section class="lane next" aria-labelledby="l-next">
+        <header><h3 id="l-next">Next</h3><span class="count">planned</span></header>
+        <ul>
+          <li><b>Keep Windows Search on</b><span>A choice at install, so text inside files works out of the box.</span></li>
+          <li><b>Recent files when Start opens</b><span>What you opened lately, before you type.</span></li>
+          <li><b>Copy the file itself</b><span>From a search result, not just its path.</span></li>
+          <li><b>A smaller index</b><span>Under 400 MB for 16 M files.</span></li>
+          <li><b>A faster disk map</b><span>Read from the running index instead of scanning again.</span></li>
+        </ul>
+      </section>
+      <section class="lane later" aria-labelledby="l-later">
+        <header><h3 id="l-later">Later</h3><span class="count">ideas</span></header>
+        <ul>
+          <li><b>Code signing</b><span>No more SmartScreen warning.</span></li>
+          <li><b>Screen readers in Start</b><span>UI Automation for the hand-drawn menu.</span></li>
+          <li><b>More in search</b><span>Settings pages, run commands, a calculator row, "did you mean" for longer words.</span></li>
+          <li><b>Text search without Windows Search</b><span>An opt-in content index of our own.</span></li>
+          <li><b>More of this upstream</b><span>One focused pull request at a time, as WinRust's contributing guide asks.</span></li>
+        </ul>
+      </section>
+    </div>
+    <p class="how-to">Something missing or in the wrong order? <a href="https://github.com/exepert-ai/rust-taskbar-win11/issues">Open an issue</a> and say what you need and why.</p>
+  </div>
+</section>
+
+<!-- ============ credits ============ -->
+<section id="credits" class="alt" aria-labelledby="credits-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Credits</span>
+      <h2 id="credits-h">Built on the work of others</h2>
+    </div>
+    <div class="credits">
+      <div class="credit"><b><a href="https://github.com/Lemxy/WinRust">WinRust</a></b><span>By Lemxy and its contributors: the shell, bar, search service, installer and tools underneath all of this.</span><br><em>MIT / Apache-2.0</em></div>
+      <div class="credit"><b><a href="https://github.com/Lemxy/WinRust/pull/669">Pinned groups, #669</a></b><span>By theguy000: the named groups that Start's sections are built on.</span><br><em>Merged upstream</em></div>
+      <div class="credit"><b><a href="https://github.com/gelenmedya/rustyfiles">rustyfiles</a></b><span>Its Windows Search query, adapted for text inside files, with credit in the code.</span><br><em>MIT, code adapted</em></div>
+      <div class="credit"><b><a href="https://github.com/Koimsurai/Arke">Arke</a></b><span>Ideas only, no code: reading sizes and dates from the file table, pooled names, match class before frecency.</span><br><em>AGPL, ideas only</em></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rust Taskbar for Windows 11 · by EXEPERT AI · page updated 20 Dec 2026</span>
+    <nav aria-label="Links">
+      <a href="https://github.com/exepert-ai/rust-taskbar-win11">Source</a>
+      <a href="https://github.com/exepert-ai/rust-taskbar-win11/commits/main">Commits</a>
+      <a href="https://github.com/exepert-ai/rust-taskbar-win11/issues">Issues</a>
+      <a href="https://github.com/exepert-ai/exepert-rust-manager">This site's source</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
