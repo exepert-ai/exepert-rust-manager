@@ -22,8 +22,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rust Taskbar for Windows 11: a taskbar and Start menu in Rust, with Start's pinned groups in coloured cards">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="site.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="site.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -397,7 +397,7 @@
           <li><strong>Mods you install</strong>, only to the HTTPS hosts their header declares (<code>// permissions: net:host</code>).</li>
         </ul>
         <p>Nothing else: no telemetry, analytics or crash reports. Task Manager's network self-test sends traffic to itself on <code>127.0.0.1</code> only. Repeat the audit:</p>
-        <div class="code"><button class="copy" type="button">Copy</button><pre><code>git grep -nE "curl|WinHttp|TcpStream|UdpSocket|reqwest|ureq|URLDownloadToFile|InternetOpen"</code></pre></div>
+        <div class="code"><div class="code-head"><span>Git, in the repository</span><button class="copy" type="button">Copy</button></div><pre><code>git grep -nE "curl|WinHttp|TcpStream|UdpSocket|reqwest|ureq|URLDownloadToFile|InternetOpen"</code></pre></div>
       </div>
       <div class="panel">
         <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>What runs with high rights, and why</h3>
@@ -411,7 +411,7 @@
       <div class="panel" id="build">
         <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Build it yourself</h3>
         <p>Windows 10 or 11 x64, and Rust stable (1.88 or later) with the MSVC toolchain:</p>
-        <div class="code"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/exepert-ai/rust-taskbar-win11
+        <div class="code"><div class="code-head"><span>PowerShell</span><button class="copy" type="button">Copy</button></div><pre><code>git clone https://github.com/exepert-ai/rust-taskbar-win11
 cd rust-taskbar-win11
 powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1</code></pre></div>
         <p>Then run <code>target\release\plugin-launcher.exe</code> as administrator: it is WinRust's installer with this repository's programs inside. <a href="https://github.com/exepert-ai/rust-taskbar-win11#build-and-install">Full steps in the README</a>.</p>

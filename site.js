@@ -30,7 +30,8 @@
   document.querySelectorAll('.code .copy').forEach((btn) => {
     btn.setAttribute('aria-label', 'Copy the command');
     btn.addEventListener('click', async () => {
-      const text = btn.parentElement.querySelector('code').innerText;
+      const code = btn.closest('.code').querySelector('code');
+      const text = code.innerText;
       let ok = false;
       try {
         await navigator.clipboard.writeText(text);
@@ -41,7 +42,7 @@
       if (!ok) {
         // no clipboard access (an old browser or a denied permission): select the text for a manual copy
         const sel = getSelection(), range = document.createRange();
-        range.selectNodeContents(btn.parentElement.querySelector('code'));
+        range.selectNodeContents(code);
         sel.removeAllRanges();
         sel.addRange(range);
       }
