@@ -75,6 +75,7 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 code, kbd { font-family: var(--mono); font-size: 0.9em; }
 code { background: var(--card-2); border: 1px solid var(--line); border-radius: 6px; padding: 0.08em 0.4em; }
+:not(pre) > code { overflow-wrap: anywhere; } /* long paths and hosts wrap on narrow screens */
 kbd { background: var(--card-2); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 6px; padding: 0.05em 0.45em; }
 strong { font-weight: 650; }
 
