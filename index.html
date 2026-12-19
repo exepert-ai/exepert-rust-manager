@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rust Taskbar for Windows 11: a taskbar and Start menu in Rust, with Start's pinned groups in coloured cards">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="site.js?v=3" defer></script>
 </head>
 <body>
@@ -80,7 +80,7 @@
   </div>
   <div class="wrap">
     <div class="facts">
-      <div class="fact"><b>43</b><span>focused commits, 17–20 Dec 2026, each signed off</span></div>
+      <div class="fact"><b>47</b><span>focused commits, 17–20 Dec 2026, each signed off</span></div>
       <div class="fact"><b>3.3 ms</b><span>to draw a full Start frame (was 10.2 ms)</span></div>
       <div class="fact"><b>30–90 ms</b><span>to search 16 million files by name</span></div>
       <div class="fact"><b>0</b><span>telemetry, analytics or crash reporting</span></div>
@@ -105,7 +105,7 @@
         <li><time datetime="2026-12-17">17 Dec 2026</time><span>Explorer leak traced and fixed. WinRust installed; pinned groups (WinRust #669) and our first five changes. Repository published.</span></li>
         <li><time datetime="2026-12-17">17 Dec, evening</time><span>Start in sections, tile sizes, folding, colours, RGB lighting, fonts and icon sizes; frames three times faster.</span></li>
         <li><time datetime="2026-12-18">18 Dec 2026</time><span>A freeze fixed, Start's own right-click menu, instant hover, redraws of only what changed. README with screenshots.</span></li>
-        <li><time datetime="2026-12-20">20 Dec 2026</time><span>Start finds files, folders and text inside documents. The disk map reads the whole drive. CI green again. This site.</span></li>
+        <li><time datetime="2026-12-20">20 Dec 2026</time><span>Start finds files, folders and text inside documents. The disk map reads the whole drive. CI green again. This site. Notifications as cards, with a count on the clock.</span></li>
       </ol>
     </div>
     <div class="pillars">
@@ -231,6 +231,35 @@
             <p class="why"><b>Adapted from</b> rustyfiles (MIT), with credit.</p>
             <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/ae48c44">ae48c44</a></div>
           </article>
+        </div>
+      </div>
+
+      <div>
+        <div class="group-title"><h3>Notifications</h3><p>The clock's flyout listed three as one cut-off line each. Now every notification is readable, and one click away from its app.</p></div>
+        <div class="cards">
+          <article class="card">
+            <h4>Cards, grouped by app</h4>
+            <p>The app's icon, its name and how long ago, the title, two lines of text and ˅ for the rest. An app with several is a stack with a count that opens into its cards.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/8e7c22b">8e7c22b</a></div>
+          </article>
+          <article class="card">
+            <h4>A click opens the app</h4>
+            <p>As in Windows. Right-click for Copy text, Dismiss all from the app, and Turn off notifications for it, with Undo. The arrow keys, Enter and Delete work too.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/8e7c22b">8e7c22b</a></div>
+          </article>
+          <article class="card">
+            <h4>A count on the clock</h4>
+            <p>How many came that you have not looked at, on every monitor's clock, as Windows' own taskbar showed. It can be turned off in Bar settings.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/51d50bb">51d50bb</a></div>
+          </article>
+          <article class="card">
+            <h4>Read only when one comes</h4>
+            <p>Reading the list every few seconds kept Windows' notification service at half a core. The bar now waits for Windows to note a new one: 16 ms of the service's CPU a minute.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/4414513">4414513</a></div>
+          </article>
+        </div>
+        <div class="gallery" style="grid-template-columns:1fr">
+          <figure><img src="assets/shots/notifications.webp" width="680" height="398" loading="lazy" alt="The clock's notifications: Mail's three in a stack with a count, Calendar, Teams' two and Photos; beside it Mail's stack open, with its right-click menu" style="aspect-ratio:auto;max-width:680px;margin:0 auto"><figcaption>Made-up notifications: stacks by app, and an open stack with its menu.</figcaption></figure>
         </div>
       </div>
 
@@ -406,6 +435,7 @@
           <li><strong>The bar</strong> starts elevated from a scheduled task, so it can close elevated windows and click elevated apps' tray icons. It starts everything you launch through Explorer, unelevated.</li>
           <li><strong>The disk map</strong> (<code>wiztree</code>, <code>rs-du</code>) asks for administrator rights to read the volume.</li>
           <li><strong>The search card and Start's text search</strong> run as you, so Windows Search only returns your own files.</li>
+          <li><strong>Notifications</strong> are read with Windows' own notification listener, once you allow it in Settings; their text stays on your PC.</li>
         </ul>
       </div>
       <div class="panel" id="build">
@@ -467,6 +497,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1</code></pre></div
           <li><b>Search finds files</b><span>An index from the file table, filters, text inside documents.</span></li>
           <li><b>Disk map reads the whole drive</b><span>Fragmented file tables and sparse files counted right.</span></li>
           <li><b>CI green, this site</b><span>Every push built and tested; everything documented here.</span></li>
+          <li><b>Notifications</b><span>Cards by app that open their app, a menu, keys, and a count on the clock.</span></li>
         </ul>
       </section>
       <section class="lane now" aria-labelledby="l-now">
