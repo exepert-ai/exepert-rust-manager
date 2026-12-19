@@ -22,8 +22,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rust Taskbar for Windows 11: a taskbar and Start menu in Rust, with Start's pinned groups in coloured cards">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="site.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +54,7 @@
 
 <!-- ============ hero ============ -->
 <div class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Open source · Windows 10 and 11 · Rust</span>
       <h1>Rust Taskbar <span class="tint">for Windows 11</span></h1>
@@ -142,14 +142,11 @@
       <div>
         <div class="group-title"><h3>Start: groups and layout</h3><p>For people who keep many apps in named groups, as in Start11; Windows 11's own Start can't.</p></div>
         <div class="cards">
-          <article class="card media">
-            <img src="assets/shots/heads-above.webp" width="744" height="252" loading="lazy" alt="Three group cards with their headings above them">
-            <div class="body">
-              <h4>Pinned groups as sections</h4>
-              <p>Groups are cards laid out in masonry columns, so no space is left empty. Drag apps between groups, drop anywhere on a card, drag whole groups to reorder.</p>
-              <p class="why"><b>Built on</b> WinRust #669 by theguy000, now merged upstream.</p>
-              <div class="refs"><a href="https://github.com/Lemxy/WinRust/pull/669">#669</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/68fa45b">68fa45b</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/c80f3d2">c80f3d2</a></div>
-            </div>
+          <article class="card">
+            <h4>Pinned groups as sections</h4>
+            <p>Groups are cards laid out in masonry columns, so no space is left empty. Drag apps between groups, drop anywhere on a card, drag whole groups to reorder.</p>
+            <p class="why"><b>Built on</b> WinRust #669 by theguy000, now merged upstream.</p>
+            <div class="refs"><a href="https://github.com/Lemxy/WinRust/pull/669">#669</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/68fa45b">68fa45b</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/c80f3d2">c80f3d2</a></div>
           </article>
           <article class="card">
             <h4>Tile sizes, folding and headings</h4>
@@ -161,13 +158,10 @@
             <p>Sections glide to their new places when something changes and rise in when Start opens, and both follow Windows' own animation setting.</p>
             <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/454348d">454348d</a></div>
           </article>
-          <article class="card media">
-            <img src="assets/shots/start-menu.webp" width="705" height="450" loading="lazy" alt="Start's right-click menu on an app, with Move to group open and each group shown with its colour">
-            <div class="body">
-              <h4>Start's own right-click menu</h4>
-              <p>Drawn in Start's colours and fonts, with icons and submenus: Move to group, Pin to group, Resize, Rename, and colours for a group. Shift+F10 opens it from the keyboard.</p>
-              <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/ca29f69">ca29f69</a></div>
-            </div>
+          <article class="card">
+            <h4>Start's own right-click menu</h4>
+            <p>Drawn in Start's colours and fonts, with icons and submenus: Move to group, Pin to group, Resize, Rename, and colours for a group. Shift+F10 opens it from the keyboard.</p>
+            <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/ca29f69">ca29f69</a></div>
           </article>
           <article class="card">
             <h4>Recently installed, in a column</h4>
@@ -179,6 +173,11 @@
             <p>Drag Start's edges or corner, or use Ctrl+arrow keys. With Auto columns, more columns appear as Start gets wider. Layout options, an A–Z page and renamed tiles came first.</p>
             <div class="refs"><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/605138c">605138c</a><a href="https://github.com/exepert-ai/rust-taskbar-win11/commit/742859b">742859b</a></div>
           </article>
+        </div>
+        <div class="gallery">
+          <figure><img src="assets/shots/heads-above.webp" width="744" height="252" loading="lazy" alt="Three group cards with their headings above them"><figcaption>Groups as cards, headings above</figcaption></figure>
+          <figure><img src="assets/shots/fold.webp" width="682" height="539" loading="lazy" alt="A group folds and opens again while the groups below move into the space"><figcaption>A group folds; the others glide into place</figcaption></figure>
+          <figure><img src="assets/shots/start-menu.webp" width="705" height="450" loading="lazy" alt="Start's right-click menu on an app, with Move to group open and each group shown with its colour"><figcaption>Start's own menu, with Move to group</figcaption></figure>
         </div>
       </div>
 
